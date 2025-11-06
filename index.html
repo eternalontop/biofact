@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Teléfono - BioFact</title>
+    <!-- Incluimos Tailwind CSS para un diseño rápido y moderno -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Fuente Inter para un look moderno */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Ocultar scrollbars en el "teléfono" */
+        #screen-content::-webkit-scrollbar {
+            display: none; /* Chrome, Safari, Opera */
+        }
+        #screen-content {
+            -ms-overflow-style: none;  /* IE y Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+    </style>
+</head>
+<body class="bg-gray-200 flex items-center justify-center min-h-screen p-4">
+
+    <!-- === EL TELÉFONO === -->
+    <!-- Ajustado para tener una proporción y tamaño más realistas -->
+    <div id="phone" class="w-full max-w-sm aspect-[9/19] min-h-[700px] max-h-[850px] bg-gray-900 rounded-[60px] border-[14px] border-black shadow-2xl overflow-hidden relative box-border">
+        <div id="screen" class="w-full h-full bg-white rounded-[46px] overflow-hidden relative">
+            
+            <!-- Contenido de la pantalla (Apps, etc.) -->
+            <!-- overflow-y-auto es la clave para el scroll interno -->
+            <div id="screen-content" class="absolute inset-0 overflow-y-auto">
+
+                <!-- === PÁGINA 1: PANTALLA DE INICIO (HOME) === -->
+                <div id="page-home" class="page p-6 min-h-full">
+                    <!-- Fila de "widgets" (decoración) -->
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div class="h-24 bg-blue-200 rounded-2xl p-3 flex flex-col justify-between">
+                            <span class="font-bold text-blue-800">Clima</span>
+                            <span class="text-3xl font-bold text-blue-900">23°</span>
+                        </div>
+                        <div class="h-24 bg-gray-100 rounded-2xl p-3 flex flex-col justify-between">
+                            <span class="font-bold text-gray-700">Calendario</span>
+                            <span class="text-3xl font-bold text-gray-900">5</span>
+                        </div>
+                    </div>
+
+                    <!-- Cuadrícula de Apps -->
+                    <div class="grid grid-cols-4 gap-y-8 gap-x-4 text-center">
+                        
+                        <!-- App BioFact (LA REAL) -->
+                        <div class="app-icon" data-page="page-biofact">
+                            <img src="https://i.pinimg.com/736x/4a/7c/5b/4a7c5b9b190d2ffcd078ed2d4535c9fa.jpg" class="w-16 h-16 rounded-2xl mx-auto shadow-md" alt="Logo BioFact">
+                            <span class="text-xs mt-1 block">BioFact</span>
+                        </div>
+
+                        <!-- Apps Falsas (Decoración) -->
+                        <div class="app-icon" data-page="page-fake">
+                            <div class="w-16 h-16 rounded-2xl mx-auto bg-green-500 flex items-center justify-center shadow-md">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
+                            </div>
+                            <span class="text-xs mt-1 block">Llamadas</span>
+                        </div>
+                        <div class="app-icon" data-page="page-fake">
+                            <div class="w-16 h-16 rounded-2xl mx-auto bg-blue-500 flex items-center justify-center shadow-md">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" /></svg>
+                            </div>
+                            <span class="text-xs mt-1 block">Mensajes</span>
+                        </div>
+                        <div class="app-icon" data-page="page-fake">
+                            <div class="w-16 h-16 rounded-2xl mx-auto bg-gray-800 flex items-center justify-center shadow-md">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" /></svg>
+                            </div>
+                            <span class="text-xs mt-1 block">Ajustes</span>
+                        </div>
+                        <div class="app-icon" data-page="page-fake">
+                            <div class="w-16 h-16 rounded-2xl mx-auto bg-purple-500 flex items-center justify-center shadow-md">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                            </div>
+                            <span class="text-xs mt-1 block">Cámara</span>
+                        </div>
+                        <div class="app-icon" data-page="page-fake">
+                            <div class="w-16 h-16 rounded-2xl mx-auto bg-red-500 flex items-center justify-center shadow-md">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" /><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                            </div>
+                            <span class="text-xs mt-1 block">Videos</span>
+                        </div>
+                        <div class="app-icon" data-page="page-fake">
+                            <div class="w-16 h-16 rounded-2xl mx-auto bg-yellow-500 flex items-center justify-center shadow-md">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l-1.586-1.586a2 2 0 010-2.828L16 8" /><rect x="3" y="3" width="18" height="18" rx="2" ry="2" /></svg>
+                            </div>
+                            <span class="text-xs mt-1 block">Fotos</span>
+                        </div>
+                        <div class="app-icon" data-page="page-fake">
+                            <div class="w-16 h-16 rounded-2xl mx-auto bg-blue-700 flex items-center justify-center shadow-md">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2h10a2 2 0 002-2v-1a2 2 0 012-2h1.945C21.055 11 21 10.455 21 10c0-4.418-4.03-8-9-8S3 5.582 3 10c0 .455.055 1 .945 1z" /><path stroke-linecap="round" stroke-linejoin="round" d="M12 12a2.5 2.5 0 100-5 2.5 2.5 0 000 5z" /></svg>
+                            </div>
+                            <span class="text-xs mt-1 block">Navegador</span>
+                        </div>
+
+                        <!-- Apps Falsas Adicionales para el Scroll -->
+                        <div class="app-icon" data-page="page-fake">
+                            <div class="w-16 h-16 rounded-2xl mx-auto bg-orange-500 flex items-center justify-center shadow-md">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                            </div>
+                            <span class="text-xs mt-1 block">Correo</span>
+                        </div>
+                        <div class="app-icon" data-page="page-fake">
+                            <div class="w-16 h-16 rounded-2xl mx-auto bg-pink-500 flex items-center justify-center shadow-md">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z" /></svg>
+                            </div>
+                            <span class="text-xs mt-1 block">Música</span>
+                        </div>
+                        <div class="app-icon" data-page="page-fake">
+                            <div class="w-16 h-16 rounded-2xl mx-auto bg-cyan-500 flex items-center justify-center shadow-md">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                            </div>
+                            <span class="text-xs mt-1 block">Mapas</span>
+                        </div>
+                        <div class="app-icon" data-page="page-fake">
+                            <div class="w-16 h-16 rounded-2xl mx-auto bg-yellow-300 flex items-center justify-center shadow-md">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-gray-800" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
+                            </div>
+                            <span class="text-xs mt-1 block">Notas</span>
+                        </div>
+                        <div class="app-icon" data-page="page-fake">
+                            <div class="w-16 h-16 rounded-2xl mx-auto bg-gray-400 flex items-center justify-center shadow-md">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                            </div>
+                            <span class="text-xs mt-1 block">Reloj</span>
+                        </div>
+                        <div class="app-icon" data-page="page-fake">
+                            <div class="w-16 h-16 rounded-2xl mx-auto bg-green-600 flex items-center justify-center shadow-md">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+                            </div>
+                            <span class="text-xs mt-1 block">Bolsa</span>
+                        </div>
+                        <div class="app-icon" data-page="page-fake">
+                            <div class="w-16 h-16 rounded-2xl mx-auto bg-red-400 flex items-center justify-center shadow-md">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" /></svg>
+                            </div>
+                            <span class="text-xs mt-1 block">Salud</span>
+                        </div>
+                        <div class="app-icon" data-page="page-fake">
+                            <div class="w-16 h-16 rounded-2xl mx-auto bg-blue-400 flex items-center justify-center shadow-md">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" /></svg>
+                            </div>
+                            <span class="text-xs mt-1 block">Tienda</span>
+                        </div>
+                        <!-- Relleno para asegurar scroll -->
+                        <div class="app-icon" data-page="page-fake">
+                            <div class="w-16 h-16 rounded-2xl mx-auto bg-indigo-500 flex items-center justify-center shadow-md">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13.5" /><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13.5" /></svg>
+                            </div>
+                            <span class="text-xs mt-1 block">...</span>
+                        </div>
+                        <div class="app-icon" data-page="page-fake">
+                            <div class="w-16 h-16 rounded-2xl mx-auto bg-teal-500 flex items-center justify-center shadow-md">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13.5" /></svg>
+                            </div>
+                            <span class="text-xs mt-1 block">...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- === PÁGINA 2: APP BIOFACT (CONTENEDOR PRINCIPAL) === -->
+                <!-- Paleta: bg-[#f5e9dd] (Fondo Piel/Beige), text-[#6d4c41] (Texto Café Oscuro), primary-[#00897b] (Azul/Verde), accent-[#a1887f] (Café Claro) -->
+                <div id="page-biofact" class="page hidden min-h-full bg-[#f5e9dd] text-[#6d4c41]">
+                    <!-- Header de la App (Compartido) -->
+                    <header id="biofact-header" class="bg-[#00897b] text-white p-4 flex justify-between items-center sticky top-0 shadow-md hidden">
+                        <div class="flex items-center gap-3">
+                            <img src="https://i.pinimg.com/736x/4a/7c/5b/4a7c5b9b190d2ffcd078ed2d4535c9fa.jpg" class="w-10 h-10 rounded-full border-2 border-white" alt="Logo BioFact">
+                            <h1 class="text-2xl font-bold">BioFact</h1>
+                        </div>
+                        <!-- Botón "Acerca de" -->
+                        <button id="about-btn" class="text-white">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                        </button>
+                    </header>
+
+                    <!-- === Sub-Página 1: Bienvenida (Dentro de BioFact) === -->
+                    <!-- Ajustado para centrarse bien en la pantalla del teléfono -->
+                    <div id="biofact-welcome" class="p-8 flex flex-col justify-center items-center text-center h-full gap-6">
+                        <img src="https://i.pinimg.com/736x/4a/7c/5b/4a7c5b9b190d2ffcd078ed2d4535c9fa.jpg" class="w-32 h-32 rounded-3xl shadow-xl" alt="Logo BioFact">
+                        <h2 class="text-3xl font-bold">Bienvenido a BioFact</h2>
+                        <p class="text-lg">¿Cuál es tu nombre?</p>
+                        <input id="user-name-input" type="text" class="w-full p-3 rounded-xl border-2 border-[#a1887f] text-center text-lg" placeholder="Escribe tu nombre">
+                        <button id="start-btn" class="bg-[#00897b] text-white p-4 rounded-xl font-bold text-lg shadow-md hover:bg-opacity-90 transition-all w-full">
+                            Comenzar
+                        </button>
+                    </div>
+
+                    <!-- === Sub-Página 2: Selección de Tema (Dentro de BioFact) === -->
+                    <div id="biofact-topics" class="hidden p-6 flex flex-col gap-5">
+                        <h2 class="text-2xl font-bold text-center">¿Qué deseas estudiar hoy, <span id="user-name-greeting"></span>?</h2>
+                        <div class="grid grid-cols-2 gap-4 mt-4">
+                            <button class="topic-btn bg-[#a1887f] text-white p-6 rounded-xl font-bold text-lg shadow-md hover:bg-opacity-90 transition-all" data-topic="mamiferos">
+                                Mamíferos
+                            </button>
+                            <button class="topic-btn bg-[#a1887f] text-white p-6 rounded-xl font-bold text-lg shadow-md hover:bg-opacity-90 transition-all" data-topic="plantas">
+                                Plantas
+                            </button>
+                            <button class="topic-btn bg-[#a1887f] text-white p-6 rounded-xl font-bold text-lg shadow-md hover:bg-opacity-90 transition-all" data-topic="reptiles">
+                                Reptiles
+                            </button>
+                            <button class="topic-btn bg-[#a1887f] text-white p-6 rounded-xl font-bold text-lg shadow-md hover:bg-opacity-90 transition-all" data-topic="peces">
+                                Peces
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- === Sub-Página 3: Juego (Dentro de BioFact) === -->
+                    <main id="biofact-game" class="hidden p-6 flex flex-col gap-5">
+                        <div class="flex justify-between items-center">
+                            <button id="back-to-topics-btn" class="text-sm text-[#6d4c41] hover:underline">&larr; Volver a Temas</button>
+                            <span class="text-lg font-semibold">Puntuación: <span id="score">0</span></span>
+                        </div>
+                        <div class="text-right text-lg font-semibold">
+                            Pregunta: <span id="question-count">1</span> / <span id="total-questions"></span>
+                        </div>
+
+                        <!-- Tarjeta de Pregunta -->
+                        <div id="question-container" class="bg-white p-6 rounded-xl shadow-lg min-h-[150px] flex items-center justify-center text-center text-xl font-medium">
+                            Cargando pregunta...
+                        </div>
+
+                        <!-- Botones de Respuesta -->
+                        <div id="answer-buttons" class="grid grid-cols-2 gap-4">
+                            <button id="true-btn" class="bg-[#00897b] text-white p-5 rounded-xl font-bold text-lg shadow-md hover:bg-opacity-90 transition-all">
+                                Verdadero
+                            </button>
+                            <button id="false-btn" class="bg-[#a1887f] text-white p-5 rounded-xl font-bold text-lg shadow-md hover:bg-opacity-90 transition-all">
+                                Falso
+                            </button>
+                        </div>
+
+                        <!-- Contenedor de Retroalimentación -->
+                        <div id="feedback-container" class="hidden p-4 rounded-xl text-center">
+                            <h3 id="feedback-title" class="text-xl font-bold"></h3>
+                            <p id="feedback-text" class="mt-2"></p>
+                        </div>
+
+                        <!-- Botón Siguiente / Reiniciar -->
+                        <button id="next-btn" class="hidden bg-[#6d4c41] text-white p-4 rounded-xl font-bold text-lg shadow-md hover:bg-opacity-90 transition-all">
+                            Siguiente Pregunta
+                        </button>
+
+                        <!-- Pantalla Final -->
+                        <div id="game-over-container" class="hidden text-center p-6 bg-white rounded-xl shadow-lg">
+                            <h2 class="text-2xl font-bold mb-4">¡Juego Terminado!</h2>
+                            <p class="text-xl mb-6">Tu puntuación final es: <span id="final-score" class="font-bold"></span></p>
+                            <button id="restart-btn" class="bg-[#00897b] text-white p-4 rounded-xl font-bold text-lg shadow-md hover:bg-opacity-90 transition-all w-full">
+                                Jugar de Nuevo (este tema)
+                            </button>
+                        </div>
+                    </main>
+                </div>
+
+                <!-- === PÁGINA 3: APP BIOFACT (ACERCA DE) === -->
+                <div id="page-biofact-about" class="page hidden min-h-full bg-[#f5e9dd] text-[#6d4c41]">
+                    <!-- Header "Acerca de" -->
+                    <header class="bg-[#00897b] text-white p-4 flex justify-start items-center gap-3 sticky top-0 shadow-md">
+                        <button id="back-btn" class="text-white">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+                        </button>
+                        <h1 class="text-2xl font-bold">Acerca de BioFact</h1>
+                    </header>
+                    
+                    <main class="p-6 flex flex-col items-center gap-6">
+                        <img src="https://i.pinimg.com/736x/4a/7c/5b/4a7c5b9b190d2ffcd078ed2d4535c9fa.jpg" class="w-32 h-32 rounded-3xl shadow-xl" alt="Logo BioFact">
+                        <h2 class="text-3xl font-bold">BioFact v1.0</h2>
+                        <p class="text-center text-lg leading-relaxed">
+                            <strong>BioFact</strong> es una aplicación educativa creada como proyecto escolar. 
+                        </p>
+                        <p class="text-center text-lg leading-relaxed">
+                            El objetivo es poner a prueba tu conocimiento sobre datos curiosos de la <strong>flora y fauna</strong> mundial a través de un divertido juego de verdadero o falso.
+                        </p>
+                        <p class="text-center text-lg leading-relaxed">
+                            ¡Aprende mientras juegas!
+                        </p>
+                        <p class="text-gray-500 mt-4">© 2024 - Proyecto Escolar</p>
+                    </main>
+                </div>
+
+                <!-- === PÁGINA 4: APPS FALSAS (PLACEHOLDER) === -->
+                <div id="page-fake" class="page hidden min-h-full bg-gray-50">
+                    <header class="bg-gray-800 text-white p-4 flex justify-start items-center gap-3 sticky top-0 shadow-md">
+                        <button class="home-button text-white">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+                        </button>
+                        <h1 class="text-2xl font-bold">App</h1>
+                    </header>
+                    <main class="p-6 flex flex-col items-center justify-center gap-6 h-[70vh]">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-24 w-24 text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7v8a2 2 0 002 2h4M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2" /></svg>
+                        <h2 class="text-2xl font-bold text-gray-400">App en Construcción</h2>
+                        <p class="text-gray-400 text-center">Esta aplicación es solo decorativa para la simulación.</p>
+                        <button class="home-button bg-gray-800 text-white p-3 rounded-lg">
+                            Volver al Inicio
+                        </button>
+                    </main>
+                </div>
+
+            </div> <!-- Fin de #screen-content -->
+
+            <!-- "Notch" / Isla Dinámica -->
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-28 h-7 bg-black rounded-b-xl z-20"></div>
+
+            <!-- Barra de Navegación "Home" -->
+            <div class="absolute bottom-0 left-0 right-0 h-10 flex justify-center items-center z-20">
+                <button class="home-button w-36 h-1.5 bg-gray-400 rounded-full cursor-pointer hover:bg-gray-500 transition-all"></button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // === LÓGICA DE NAVEGACIÓN DEL TELÉFONO ===
+        
+        const pages = document.querySelectorAll('.page');
+        const appIcons = document.querySelectorAll('.app-icon');
+        const homeButtons = document.querySelectorAll('.home-button');
+        const aboutButton = document.getElementById('about-btn');
+        const backButton = document.getElementById('back-btn');
+        const biofactHeader = document.getElementById('biofact-header');
+
+        // Función para mostrar una página y ocultar las demás
+        function showPage(pageId) {
+            pages.forEach(page => {
+                if (page.id === pageId) {
+                    page.classList.remove('hidden');
+                } else {
+                    page.classList.add('hidden');
+                }
+            });
+            // Reiniciar el scroll de la pantalla
+            document.getElementById('screen-content').scrollTop = 0;
+        }
+
+        // Event Listeners para los iconos de las apps
+        appIcons.forEach(icon => {
+            icon.addEventListener('click', () => {
+                const pageId = icon.getAttribute('data-page');
+                showPage(pageId);
+            });
+        });
+
+        // Event Listeners para los botones de "Home"
+        homeButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                showPage('page-home');
+            });
+        });
+
+        // Event Listeners para la app BioFact (Acerca de y Volver)
+        aboutButton.addEventListener('click', () => {
+            showPage('page-biofact-about');
+        });
+
+        backButton.addEventListener('click', () => {
+            showPage('page-biofact');
+            // Al volver, siempre mostramos la selección de temas
+            showBioFactPage('topics');
+        });
+
+        // === LÓGICA DEL JUEGO BIOFACT ===
+
+        // --- Base de Datos de Preguntas ---
+        const allQuestions = {
+            mamiferos: [
+                {
+                    question: "Los osos polares tienen la piel negra.",
+                    answer: true,
+                    feedbackCorrect: "¡Así es! Su pelaje es translúcido y refleja la luz, pero su piel es negra para absorber mejor el calor.",
+                    feedbackIncorrect: "Incorrecto. Aunque su pelaje parece blanco, su piel es negra para la absorción de calor."
+                },
+                {
+                    question: "Los delfines son un tipo de pez.",
+                    answer: false,
+                    feedbackCorrect: "¡Correcto! Son mamíferos marinos, no peces. Respiran aire y amamantan a sus crías.",
+                    feedbackIncorrect: "Incorrecto. Los delfines son mamíferos, al igual que las ballenas y los humanos."
+                }
+            ],
+            plantas: [
+                {
+                    question: "El bambú es un tipo de árbol.",
+                    answer: false,
+                    feedbackCorrect: "¡Correcto! Aunque es gigante y leñoso, el bambú pertenece a la familia de las gramíneas (hierbas).",
+                    feedbackIncorrect: "Incorrecto. El bambú es en realidad un tipo de hierba, ¡la más grande del mundo!"
+                },
+                {
+                    question: "Los girasoles giran para seguir al sol durante todo el día (heliotropismo).",
+                    answer: true,
+                    feedbackCorrect: "¡Correcto! Los girasoles jóvenes siguen al sol de este a oeste, y por la noche vuelven al este.",
+                    feedbackIncorrect: "Incorrecto. Sí lo hacen, este fenómeno se llama heliotropismo y ocurre principalmente en las plantas jóvenes."
+                },
+                {
+                    question: "Las setas (hongos) son un tipo de planta.",
+                    answer: false,
+                    feedbackCorrect: "¡Correcto! Los hongos pertenecen a su propio reino, el Reino Fungi, separado de plantas y animales.",
+                    feedbackIncorrect: "Incorrecto. Los hongos no son plantas, pertenecen a su propio reino biológico: Fungi."
+                }
+            ],
+            reptiles: [
+                {
+                    question: "Todas las serpientes ponen huevos.",
+                    answer: false,
+                    feedbackCorrect: "¡Correcto! Algunas serpientes, como la boa constrictor, dan a luz a crías vivas (son ovovivíparas).",
+                    feedbackIncorrect: "Incorrecto. Algunas especies, como las boas, son ovovivíparas y paren crías vivas."
+                },
+                {
+                    question: "Los cocodrilos pueden sacar la lengua.",
+                    answer: false,
+                    feedbackCorrect: "¡Correcto! Su lengua está pegada al fondo de su boca por una membrana, por lo que no pueden moverla mucho ni sacarla.",
+                    feedbackIncorrect: "Incorrecto. Tienen la lengua pegada al fondo de la boca y no pueden sacarla."
+                }
+            ],
+            peces: [
+                {
+                    question: "Los tiburones son mamíferos.",
+                    answer: false,
+                    feedbackCorrect: "¡Correcto! Son peces (peces cartilaginosos). Los mamíferos marinos incluyen delfines y ballenas.",
+                    feedbackIncorrect: "Incorrecto. Los tiburones son peces. Los delfines y las ballenas son mamíferos marinos."
+                },
+                {
+                    question: "El pez payaso vive en simbiosis con las anémonas.",
+                    answer: true,
+                    feedbackCorrect: "¡Correcto! El pez payaso es inmune al veneno de la anémona y la usa como protección.",
+                    feedbackIncorrect: "Incorrecto. Sí lo hacen, es una de las simbiosis más famosas del océano."
+                }
+            ]
+        };
+
+        // --- Variables de Estado del Juego ---
+        let userName = "Explorador"; // Valor por defecto
+        let currentQuestionSet = []; // Las preguntas del tema seleccionado
+        let currentQuestionIndex = 0;
+        let score = 0;
+
+        // --- Elementos del DOM (Nuevos) ---
+        const biofactWelcome = document.getElementById('biofact-welcome');
+        const biofactTopics = document.getElementById('biofact-topics');
+        const biofactGame = document.getElementById('biofact-game');
+        const userNameInput = document.getElementById('user-name-input');
+        const startButton = document.getElementById('start-btn');
+        const userNameGreeting = document.getElementById('user-name-greeting');
+        const topicButtons = document.querySelectorAll('.topic-btn');
+        const backToTopicsButton = document.getElementById('back-to-topics-btn');
+
+        // --- Elementos del DOM (Juego) ---
+        const scoreDisplay = document.getElementById('score');
+        const questionCountDisplay = document.getElementById('question-count');
+        const totalQuestionsDisplay = document.getElementById('total-questions');
+        const questionContainer = document.getElementById('question-container');
+        const trueButton = document.getElementById('true-btn');
+        const falseButton = document.getElementById('false-btn');
+        const answerButtons = document.getElementById('answer-buttons');
+        const feedbackContainer = document.getElementById('feedback-container');
+        const feedbackTitle = document.getElementById('feedback-title');
+        const feedbackText = document.getElementById('feedback-text');
+        const nextButton = document.getElementById('next-btn');
+        const gameOverContainer = document.getElementById('game-over-container');
+        const finalScoreDisplay = document.getElementById('final-score');
+        const restartButton = document.getElementById('restart-btn');
+
+        // --- Funciones de Navegación de la App ---
+        function showBioFactPage(pageName) {
+            // Ocultar todas las sub-páginas
+            biofactWelcome.classList.add('hidden');
+            biofactTopics.classList.add('hidden');
+            biofactGame.classList.add('hidden');
+            
+            // Ocultar o mostrar el header principal
+            if (pageName === 'welcome') {
+                biofactWelcome.classList.remove('hidden');
+                biofactHeader.classList.add('hidden');
+            } else if (pageName === 'topics') {
+                biofactTopics.classList.remove('hidden');
+                biofactHeader.classList.remove('hidden');
+            } else if (pageName === 'game') {
+                biofactGame.classList.remove('hidden');
+                biofactHeader.classList.remove('hidden');
+            }
+        }
+
+        // --- Lógica de Inicio ---
+        startButton.addEventListener('click', () => {
+            const name = userNameInput.value;
+            if (name.trim()) { // Usar trim() para evitar nombres vacíos
+                userName = name.trim();
+            } else {
+                userName = "Explorador"; // Volver al valor por defecto si está vacío
+            }
+            userNameGreeting.textContent = userName;
+            showBioFactPage('topics');
+        });
+
+        // --- Lógica de Selección de Tema ---
+        topicButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const topic = button.getAttribute('data-topic');
+                currentQuestionSet = allQuestions[topic];
+                showBioFactPage('game');
+                startGame();
+            });
+        });
+        
+        // --- Lógica de Volver ---
+        backToTopicsButton.addEventListener('click', () => {
+            showBioFactPage('topics');
+        });
+
+        // --- Funciones del Juego ---
+
+        // Inicializar juego (o reiniciarlo)
+        function startGame() {
+            currentQuestionIndex = 0;
+            score = 0;
+            scoreDisplay.textContent = score;
+            totalQuestionsDisplay.textContent = currentQuestionSet.length;
+            gameOverContainer.classList.add('hidden');
+            nextButton.classList.add('hidden');
+            feedbackContainer.classList.add('hidden');
+            answerButtons.classList.remove('hidden');
+            questionContainer.classList.remove('hidden'); // Asegurarse que esté visible
+            loadQuestion();
+        }
+
+        // Cargar una pregunta
+        function loadQuestion() {
+            if (currentQuestionIndex < currentQuestionSet.length) {
+                const q = currentQuestionSet[currentQuestionIndex];
+                questionContainer.textContent = q.question;
+                questionCountDisplay.textContent = currentQuestionIndex + 1;
+                
+                // Resetear estado
+                feedbackContainer.classList.add('hidden');
+                nextButton.classList.add('hidden');
+                answerButtons.classList.remove('hidden');
+                
+                // Habilitar botones
+                trueButton.disabled = false;
+                falseButton.disabled = false;
+            } else {
+                // Fin del juego
+                showGameOver();
+            }
+        }
+
+        // Revisar la respuesta
+        function checkAnswer(userAnswer) {
+            // Deshabilitar botones
+            trueButton.disabled = true;
+            falseButton.disabled = true;
+
+            const q = currentQuestionSet[currentQuestionIndex];
+            const isCorrect = (userAnswer === q.answer);
+
+            answerButtons.classList.add('hidden');
+            feedbackContainer.classList.remove('hidden');
+            nextButton.classList.remove('hidden');
+
+            if (isCorrect) {
+                score++;
+                scoreDisplay.textContent = score;
+                feedbackTitle.textContent = `¡Correcto, ${userName}!`; // Personalizado
+                feedbackText.textContent = q.feedbackCorrect;
+                feedbackContainer.className = 'p-4 rounded-xl text-center bg-green-100 text-green-800';
+            } else {
+                feedbackTitle.textContent = `Incorrecto, ${userName}...`; // Personalizado
+                feedbackText.textContent = q.feedbackIncorrect;
+                feedbackContainer.className = 'p-4 rounded-xl text-center bg-red-100 text-red-800';
+            }
+        }
+
+        // Mostrar pantalla de fin de juego
+        function showGameOver() {
+            answerButtons.classList.add('hidden');
+            feedbackContainer.classList.add('hidden');
+            nextButton.classList.add('hidden');
+            questionContainer.classList.add('hidden'); // Ocultar tarjeta de pregunta
+            gameOverContainer.classList.remove('hidden');
+            finalScoreDisplay.textContent = `${score} de ${currentQuestionSet.length}`;
+        }
+
+        // Event listeners del juego
+        trueButton.addEventListener('click', () => checkAnswer(true));
+        falseButton.addEventListener('click', () => checkAnswer(false));
+        
+        nextButton.addEventListener('click', () => {
+            currentQuestionIndex++;
+            loadQuestion();
+        });
+
+        restartButton.addEventListener('click', startGame); // Reinicia el tema actual
+
+        // Iniciar todo al cargar la página
+        document.addEventListener('DOMContentLoaded', () => {
+            showPage('page-home'); // Empezar en la pantalla de inicio del teléfono
+            showBioFactPage('welcome'); // Mostrar la bienvenida de la app
+        });
+
+    </script>
+</body>
+</html>
